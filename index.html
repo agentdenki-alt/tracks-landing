@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tracks — Watch me work.</title>
+  <meta name="description" content="Log your workouts. Share your track. Challenge your crew." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0a0814;
+      --accent: #7c6bff;
+      --accent-glow: rgba(124, 107, 255, 0.35);
+      --text: #f0eeff;
+      --text-muted: rgba(240, 238, 255, 0.5);
+      --card: rgba(255,255,255,0.04);
+      --border: rgba(255,255,255,0.08);
+    }
+
+    html, body {
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Ambient background */
+    body::before {
+      content: '';
+      position: fixed;
+      top: -20%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 800px;
+      height: 600px;
+      background: radial-gradient(ellipse, rgba(124,107,255,0.18) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ── Nav ── */
+    nav {
+      padding: 28px 0 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .wordmark {
+      font-family: 'Unbounded', sans-serif;
+      font-weight: 900;
+      font-style: italic;
+      font-size: 1.1rem;
+      letter-spacing: 0.06em;
+      background: linear-gradient(180deg, #cbcaff, #7c6bff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .nav-link {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-link:hover { color: var(--text); }
+
+    /* ── Hero ── */
+    .hero {
+      padding: 72px 0 48px;
+      text-align: center;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: rgba(124,107,255,0.12);
+      border: 1px solid rgba(124,107,255,0.25);
+      border-radius: 100px;
+      padding: 4px 14px;
+      margin-bottom: 28px;
+    }
+
+    .hero h1 {
+      font-family: 'Unbounded', sans-serif;
+      font-weight: 900;
+      font-style: italic;
+      font-size: clamp(2.4rem, 10vw, 3.6rem);
+      line-height: 1.05;
+      letter-spacing: 0.03em;
+      background: linear-gradient(160deg, #ffffff 0%, #cbcaff 50%, #7c6bff 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      font-size: 1rem;
+      line-height: 1.65;
+      color: var(--text-muted);
+      max-width: 320px;
+      margin: 0 auto 40px;
+    }
+
+    /* ── Download buttons ── */
+    .download-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-width: 280px;
+      margin: 0 auto;
+    }
+
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 20px;
+      border-radius: 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.15s, box-shadow 0.15s, opacity 0.15s;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-apple {
+      background: #fff;
+      color: #000;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.3);
+    }
+    .btn-apple:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+    }
+    .btn-apple:active { transform: translateY(0); }
+
+    .btn-google {
+      background: var(--card);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      cursor: default;
+      opacity: 0.6;
+    }
+
+    .btn-label-sub {
+      font-size: 0.65rem;
+      font-weight: 400;
+      opacity: 0.7;
+      display: block;
+      line-height: 1;
+      margin-bottom: 1px;
+    }
+    .btn-label-main {
+      font-size: 0.9rem;
+      font-weight: 700;
+      display: block;
+      line-height: 1;
+    }
+
+    .coming-soon-badge {
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: rgba(255,255,255,0.06);
+      border-radius: 100px;
+      padding: 2px 8px;
+      margin-left: 4px;
+    }
+
+    /* ── Mockup ── */
+    .mockup-wrap {
+      margin: 56px auto 0;
+      max-width: 300px;
+      position: relative;
+    }
+
+    .mockup-phone {
+      width: 100%;
+      aspect-ratio: 9/19;
+      background: #111020;
+      border-radius: 36px;
+      border: 1.5px solid rgba(255,255,255,0.12);
+      box-shadow:
+        0 0 0 1px rgba(0,0,0,0.5),
+        0 32px 80px rgba(0,0,0,0.6),
+        0 0 120px rgba(124,107,255,0.12);
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Dynamic island */
+    .mockup-phone::before {
+      content: '';
+      position: absolute;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 90px;
+      height: 26px;
+      background: #000;
+      border-radius: 100px;
+      z-index: 10;
+    }
+
+    .mockup-screen {
+      width: 100%;
+      height: 100%;
+      padding: 52px 12px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      overflow: hidden;
+    }
+
+    /* Simulated grid rows */
+    .mock-header {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 4px;
+      padding: 0 4px;
+    }
+    .mock-date-col { width: 36px; flex-shrink: 0; }
+    .mock-lane {
+      flex: 1;
+      height: 18px;
+      border-radius: 4px;
+      background: rgba(255,255,255,0.06);
+    }
+    .mock-lane.you { background: rgba(124,107,255,0.2); }
+
+    .mock-row {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      padding: 0 4px;
+    }
+    .mock-date {
+      width: 36px;
+      flex-shrink: 0;
+      height: 10px;
+      border-radius: 3px;
+      background: rgba(255,255,255,0.08);
+    }
+    .mock-cell {
+      flex: 1;
+      height: 28px;
+      border-radius: 6px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.04);
+    }
+    .mock-cell.active {
+      background: rgba(124,107,255,0.18);
+      border-color: rgba(124,107,255,0.3);
+    }
+    .mock-cell.active-2 {
+      background: rgba(255,255,255,0.07);
+      border-color: rgba(255,255,255,0.1);
+    }
+    .mock-cell.streak {
+      background: rgba(34,197,94,0.15);
+      border-color: rgba(34,197,94,0.25);
+    }
+
+    /* gradient fade at bottom of mockup */
+    .mockup-fade {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 80px;
+      background: linear-gradient(to bottom, transparent, #111020);
+      border-radius: 0 0 34px 34px;
+    }
+
+    /* ── Features ── */
+    .features {
+      padding: 72px 0 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .feature-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+    }
+
+    .feature-icon {
+      font-size: 1.4rem;
+      margin-bottom: 10px;
+    }
+
+    .feature-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .feature-desc {
+      font-size: 0.82rem;
+      line-height: 1.6;
+      color: var(--text-muted);
+    }
+
+    /* ── CTA ── */
+    .cta {
+      text-align: center;
+      padding: 48px 0 80px;
+    }
+
+    .cta h2 {
+      font-family: 'Unbounded', sans-serif;
+      font-weight: 900;
+      font-style: italic;
+      font-size: 1.6rem;
+      margin-bottom: 12px;
+      background: linear-gradient(160deg, #ffffff, #cbcaff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .cta p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 28px;
+    }
+
+    /* ── Footer ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 0;
+      text-align: center;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    footer a {
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+    footer a:hover { color: var(--text); }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- Nav -->
+    <nav>
+      <span class="wordmark">TRACKS</span>
+      <a href="https://tracks-lac.vercel.app/login" class="nav-link">Sign in →</a>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-tag">Now available on iOS</div>
+      <h1>Watch me<br>work.</h1>
+      <p>Log your workouts. See your crew's progress. Show up every day.</p>
+
+      <div class="download-buttons">
+        <!-- App Store -->
+        <a href="#" class="btn btn-apple">
+          <svg width="20" height="20" viewBox="0 0 814 1000" fill="black">
+            <path d="M788.1 340.9c-5.8 4.5-108.2 62.2-108.2 190.5 0 148.4 130.3 200.9 134.2 202.2-.6 3.2-20.7 71.9-68.7 141.9-42.8 61.6-87.5 123.1-155.5 123.1s-85.5-39.5-164-39.5c-76 0-103.7 40.8-165.9 40.8s-105-57.8-155.5-127.4C46 790.7 0 663 0 541.8c0-207.5 135.4-317.3 269-317.3 70.1 0 128.4 46.4 172.5 46.4 42.8 0 109.6-49.1 190.5-49.1zm-52.3-180.1c34.3-41.5 58.2-99.3 58.2-157.1 0-8.1-.6-16.2-2-23.7-55.5 2-121.6 37.1-161.3 84.1-31.3 36.3-60.9 94.1-60.9 152.6 0 8.7 1.4 17.4 2 20.1 3.2.6 8.7 1.3 14.2 1.3 49.8 0 110.7-33.1 149.8-77.3z"/>
+          </svg>
+          <div>
+            <span class="btn-label-sub">Download on the</span>
+            <span class="btn-label-main">App Store</span>
+          </div>
+        </a>
+
+        <!-- Google Play -->
+        <div class="btn btn-google">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" opacity="0.5">
+            <path d="M3.18 23.5c.2.1.43.15.67.12l11.5-11.5-2.88-2.88L3.18 23.5zm15.6-13.1L16.3 9.04 5.34.57C5.1.42 4.84.38 4.6.44l11.1 11.1 3.08-1.14zm1.7 4.1l-2.7-1.6-3.06 3.06 3.06 3.06 2.72-1.62c.77-.46.77-1.44-.02-1.9zM3.18.5C2.82.72 2.6 1.12 2.6 1.6v20.8c0 .48.22.88.58 1.1L14.5 12 3.18.5z"/>
+          </svg>
+          <div>
+            <span class="btn-label-sub">Get it on</span>
+            <span class="btn-label-main">Google Play <span class="coming-soon-badge">Soon</span></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Phone mockup -->
+      <div class="mockup-wrap">
+        <div class="mockup-phone">
+          <div class="mockup-screen">
+            <!-- Header row with lane names -->
+            <div class="mock-header">
+              <div class="mock-date-col"></div>
+              <div class="mock-lane you"></div>
+              <div class="mock-lane"></div>
+              <div class="mock-lane"></div>
+              <div class="mock-lane"></div>
+            </div>
+            <!-- Grid rows -->
+            <div class="mock-row"><div class="mock-date"></div><div class="mock-cell active"></div><div class="mock-cell active-2"></div><div class="mock-cell"></div><div class="mock-cell active-2"></div></div>
+            <div class="mock-row"><div class="mock-date"></div><div class="mock-cell active"></div><div class="mock-cell"></div><div class="mock-cell active-2"></div><div class="mock-cell"></div></div>
+            <div class="mock-row"><div class="mock-date"></div><div class="mock-cell"></div><div class="mock-cell active-2"></div><div class="mock-cell active-2"></div><div class="mock-cell active-2"></div></div>
+            <div class="mock-row"><div class="mock-date"></div><div class="mock-cell active streak"></div><div class="mock-cell active-2"></div><div class="mock-cell"></div><div class="mock-cell"></div></div>
+            <div class="mock-row"><div class="mock-date"></div><div class="mock-cell active streak"></div><div class="mock-cell"></div><div class="mock-cell active-2"></div><div class="mock-cell active-2"></div></div>
+            <div class="mock-row"><div class="mock-date"></div><div class="mock-cell active streak"></div><div class="mock-cell active-2"></div><div class="mock-cell active-2"></div><div class="mock-cell"></div></div>
+            <div class="mock-row"><div class="mock-date"></div><div class="mock-cell active"></div><div class="mock-cell active-2"></div><div class="mock-cell"></div><div class="mock-cell active-2"></div></div>
+            <div class="mock-row"><div class="mock-date"></div><div class="mock-cell active"></div><div class="mock-cell"></div><div class="mock-cell"></div><div class="mock-cell active-2"></div></div>
+            <div class="mock-row"><div class="mock-date"></div><div class="mock-cell"></div><div class="mock-cell active-2"></div><div class="mock-cell active-2"></div><div class="mock-cell"></div></div>
+            <div class="mock-row"><div class="mock-date"></div><div class="mock-cell active streak"></div><div class="mock-cell active-2"></div><div class="mock-cell"></div><div class="mock-cell active-2"></div></div>
+          </div>
+          <div class="mockup-fade"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="features">
+      <div class="feature-card">
+        <div class="feature-icon">🏃</div>
+        <div class="feature-title">Your track, your rules</div>
+        <div class="feature-desc">Log any activity — gym, run, swim, whatever. Custom chips for your own workout types.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">👀</div>
+        <div class="feature-title">See your crew</div>
+        <div class="feature-desc">Add friends as lanes on your track. See who's showing up every day and who's slacking.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔥</div>
+        <div class="feature-title">Strava connected</div>
+        <div class="feature-desc">Activities sync automatically from Strava. Log once, see it everywhere.</div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
+      <h2>Ready to<br>show up?</h2>
+      <p>Download the app and start tracking today.</p>
+      <div class="download-buttons" style="margin: 0 auto;">
+        <a href="#" class="btn btn-apple">
+          <svg width="20" height="20" viewBox="0 0 814 1000" fill="black">
+            <path d="M788.1 340.9c-5.8 4.5-108.2 62.2-108.2 190.5 0 148.4 130.3 200.9 134.2 202.2-.6 3.2-20.7 71.9-68.7 141.9-42.8 61.6-87.5 123.1-155.5 123.1s-85.5-39.5-164-39.5c-76 0-103.7 40.8-165.9 40.8s-105-57.8-155.5-127.4C46 790.7 0 663 0 541.8c0-207.5 135.4-317.3 269-317.3 70.1 0 128.4 46.4 172.5 46.4 42.8 0 109.6-49.1 190.5-49.1zm-52.3-180.1c34.3-41.5 58.2-99.3 58.2-157.1 0-8.1-.6-16.2-2-23.7-55.5 2-121.6 37.1-161.3 84.1-31.3 36.3-60.9 94.1-60.9 152.6 0 8.7 1.4 17.4 2 20.1 3.2.6 8.7 1.3 14.2 1.3 49.8 0 110.7-33.1 149.8-77.3z"/>
+          </svg>
+          <div>
+            <span class="btn-label-sub">Download on the</span>
+            <span class="btn-label-main">App Store</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <span>© 2026 Tracks</span>
+      <a href="https://tracks-lac.vercel.app/privacy">Privacy Policy</a>
+      <a href="https://tracks-lac.vercel.app/terms">Terms</a>
+      <a href="https://tracks-lac.vercel.app/login">Web app</a>
+    </footer>
+
+  </div>
+</body>
+</html>
